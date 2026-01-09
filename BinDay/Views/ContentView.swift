@@ -66,9 +66,20 @@ struct ContentView: View {
                 }
 
                 upcomingCollectionsList
+
+                councilLink
             }
             .padding()
         }
+    }
+
+    private var councilLink: some View {
+        Link(destination: URL(string: "http://belfastcity.gov.uk/bins-recycling-environment/bins-boxes-collections/collections")!) {
+            Label("Verify dates on Belfast City Council", systemImage: "arrow.up.right.square")
+                .font(.caption)
+                .foregroundColor(.secondary)
+        }
+        .padding(.top, 8)
     }
 
     private func nextCollectionCard(_ collection: UpcomingCollection) -> some View {
